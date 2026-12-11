@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-225018-CCD9-BarryConjectureEightRueppelHankelRunParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $r(x)=\\sum_{k\\ge 0}x^{2^k-1}$ be the Rueppel series and let $a_j=[x^j](1+xr(x))^{-1}$. For every integer $n\\ge 0$, set $h_n=\\det(a_{i+j})_{0\\le i,j\\le n}$. Let $b(n)$ be the parity of the number of maximal runs of ones in the binary expansion of $n$, with $b(0)=0$. Barry conjectures that for every $n\\ge 0$,\n$$\n\\left|\\frac{(-1)^{\\binom{n}{2}}-h_n}{2}\\right|=b(n).\n$$",
+          "title": "Barry’s Conjecture Eight on Rueppel Hankel determinants and binary runs",
+          "value": "The conjecture relates the magnitude of a normalized Hankel determinant difference for the reciprocal Rueppel construction to the parity of the number of runs of ones in binary expansions."
+        },
+        "zh": {
+          "statement": "令 $r(x)=\\sum_{k\\ge 0}x^{2^k-1}$ 为 Rueppel 级数，并令 $a_j=[x^j](1+xr(x))^{-1}$。对每个整数 $n\\ge 0$，令 $h_n=\\det(a_{i+j})_{0\\le i,j\\le n}$。令 $b(n)$ 为 $n$ 的二进制展开中连续的一所形成的极大区段数的奇偶值，约定 $b(0)=0$。Barry 猜想，对所有 $n\\ge 0$，\n$$\n\\left|\\frac{(-1)^{\\binom{n}{2}}-h_n}{2}\\right|=b(n).\n$$",
+          "title": "Barry 关于 Rueppel 汉克尔行列式与二进制连续一的猜想八",
+          "value": "该猜想将 Rueppel 倒数构造中汉克尔行列式的归一化差值的绝对值，与二进制展开中连续一的区段数的奇偶性联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Barry"
+        ],
+        "locator": "Section Three, Conjecture Eight, page six. The Rueppel series and Hankel indexing are defined in Section One, page two.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry posed the conjecture in his paper on generalized Rueppel sequences. The same paper presents an equivalent product form in Conjecture Twenty-Three.",
+        "revision": "44dfa361849fee3e0340580c6786d111f76fbcf7",
+        "sha256": "4276f71787bb3a3ed68ff22a0a7446da1180c20563cf4e25c597abfb071da465"
+      },
+      "state": "preparing",
+      "target_digest": "239a57dce3053c4178740782292cf52c5e57217e7911e7eee835b04807188728"
+    }
+  }
 }
