@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Exponent index zero contributes the constant term of the Rueppel series. The reciprocal also has constant coefficient one.",
+      "clause": "rueppel-and-reciprocal",
+      "conclusion": "At each degree the coefficient of the inverse is the integer used in the sequence underlying the Hankel determinant.",
+      "definitions": "The Rueppel coefficient is one exactly at a degree one below a power of two. The reciprocal is taken after adding one to the indeterminate times the series.",
+      "dependencies": "Mathlib supplies the formal power series constructor, the indeterminate and the inverse with constant unit one.",
+      "hypotheses": "The product with the indeterminate has zero constant term, so the series to be inverted has constant term one.",
+      "nonvacuity": "The integer power series to be inverted always has unit constant term and therefore has a unique formal reciprocal.",
+      "quantifiers": "The exponent index and the coefficient degree each range independently over all natural numbers.",
+      "scope_and_credit": "Barry gives the Rueppel series in Section One on page two and applies the reciprocal in Example Seven on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the matrix has one entry, the constant coefficient one, so the determinant equals one.",
+      "clause": "hankel-size-and-indexing",
+      "conclusion": "The determinant supplies the integer h at each index for the comparison in the conjecture.",
+      "definitions": "The two finite index sets each have size one more than the index. An entry is the reciprocal coefficient at the sum of the two indices.",
+      "dependencies": "Mathlib provides the finite matrices, formal series coefficient extraction and the determinant over the integers.",
+      "hypotheses": "Both indices start at zero and end at the current index. Integer coefficients give an integer determinant.",
+      "nonvacuity": "Every index defines a nonempty finite matrix, and every sum of row and column indices is a valid coefficient degree.",
+      "quantifiers": "The Lean index ranges over all natural numbers, exactly the nonnegative integers in the manuscript.",
+      "scope_and_credit": "Barry gives the matrix convention in Section One on page two and identifies this determinant sequence in Example Seven on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At input zero every bit is false. Leading zero bits cannot create a run or extend one.",
+      "clause": "binary-run-parity",
+      "conclusion": "The cardinality reduced modulo two is the value of A268411 at the same zero-based index as the determinant.",
+      "definitions": "A selected position has a one bit followed by a zero at the next higher position. Each maximal run of ones contributes its highest position exactly once.",
+      "dependencies": "Natural number bit tests, finite filtering, cardinality and reduction modulo two implement the manuscript's run convention.",
+      "hypotheses": "A set bit at position i requires the index to be at least two to the power i, so the checked range includes every position that can contribute.",
+      "nonvacuity": "Zero gives an empty count, and the highest one of every positive input is followed by a zero bit.",
+      "quantifiers": "The determinant index is also the argument of the run count. The bit test examines positions from zero through that index.",
+      "scope_and_credit": "Barry's Conjecture Eight specifies A268411 by parity of the number of runs of ones. The displayed prefix starts at zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the determinant is one and the parity is zero, giving a zero absolute difference in both interpretations.",
+      "clause": "coefficient-and-comparison-domains",
+      "conclusion": "Clearing the positive denominator gives the integer absolute difference equal to twice the integer image of the run parity.",
+      "definitions": "The power series and determinants use integer arithmetic. The displayed fraction of integer quantities is interpreted in the rationals.",
+      "dependencies": "The Lean target expresses the rational comparison through integer absolute value and the natural-to-integer cast.",
+      "hypotheses": "The denominator two is positive and constant. The unit constant term allows the formal reciprocal over the integers.",
+      "nonvacuity": "The embedding of the integers into the rationals is injective and preserves absolute value and the arithmetic in this equation.",
+      "quantifiers": "The coefficient sequence and finite matrices are fixed for every natural index. The rational comparison applies at every such index.",
+      "scope_and_credit": "The frozen manuscript states the arithmetic domains implicit in Barry's generating series, determinant and displayed fraction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index two the determinant is one and the power of minus one is minus one. The fraction is minus one and its absolute value equals one.",
+      "clause": "universal-absolute-value-identity",
+      "conclusion": "The integer absolute difference equals twice the embedded parity, equivalent to the absolute value of the rational fraction equaling the parity.",
+      "definitions": "The exponent is the binomial coefficient choosing two elements from the index. Absolute value applies to the entire quotient in the manuscript.",
+      "dependencies": "The target uses natural binomial coefficients and powers in the integers. The denominator may be cleared in either direction.",
+      "hypotheses": "The determinant and parity use the same index. Multiplication by the positive denominator two preserves and reflects the equality.",
+      "nonvacuity": "Index zero has both sides zero. Index two in the printed prefix exercises the absolute value at a negative signed value.",
+      "quantifiers": "The equation is asserted for every natural number. The binder governs the matrix, the power of minus one and the run parity.",
+      "scope_and_credit": "Both absolute-value bars are visible in Paul Barry's Conjecture Eight on page six. The signed prefix below gives the values before taking absolute value.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "da54a08281155e16befda84779c2f383ad9289d9b99ae298d6bf1eb514921883",
+  "repository": "lean4human/L4H-20261211-225018-CCD9-BarryConjectureEightRueppelHankelRunParity",
+  "reviewer_operation": "site-review-_YQGCyQmCvhL52i2ugcLUmovzUp4F6mEvUjLkwK7v4M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section One of Barry's second arXiv version defines the Rueppel series and zero-based Hankel transform. Example Seven and Conjecture Eight fix the reciprocal series, the absolute value over the full fraction and the sequence of binary run parities. The five anchored clauses cover the series, determinant, parity, arithmetic domains and universal equality. The signed prefix corroborates the position of the absolute value. The evidence sentence about sign changes gives no further exact condition. Conjecture Twenty-Three is an equivalent formulation after shifting the index and using the reciprocal Hankel identity.",
+  "source_digest": "4276f71787bb3a3ed68ff22a0a7446da1180c20563cf4e25c597abfb071da465",
+  "target_id": "proposition"
+}
