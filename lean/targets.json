@@ -24,6 +24,30 @@
           "value": "该猜想将 Rueppel 倒数构造中汉克尔行列式的归一化差值的绝对值，与二进制展开中连续一的区段数的奇偶性联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero the matrix has size one, its determinant is one and the run count is zero. At index two the printed absolute value turns a signed value of minus one into one.",
+        "correspondence": {
+          "conclusion": "The absolute value of the difference between the stated sign and the Hankel determinant, divided by two, equals the parity of the number of binary runs of ones.",
+          "correspondence": "Lean computes the same determinant and run parity at the same index. Multiplication by the positive denominator turns the rational equation into the integer equation.",
+          "definitions": "Section One supplies the Rueppel series and zero-based Hankel convention. Example Seven supplies the reciprocal generating function. Conjecture Eight specifies the parity of maximal runs of ones.",
+          "hypotheses": "The sole varying parameter is a nonnegative integer. The series to be inverted has constant term one.",
+          "reviewer": "site-review-_YQGCyQmCvhL52i2ugcLUmovzUp4F6mEvUjLkwK7v4M",
+          "scope": "The target represents all indices of Barry's Conjecture Eight. The product expression in Conjecture Twenty-Three presents the same parity assertion in equivalent form.",
+          "source_statement": "Paul Barry states the absolute-value identity in Conjecture Eight, following Example Seven on page six of the second arXiv version of his 2021 paper."
+        },
+        "dependencies": "The target uses Mathlib formal power series, determinants, natural bit tests and integer arithmetic. Section One and Example Seven supply the mathematical definitions.",
+        "domains": "The indices are natural numbers, the coefficient and determinant ring is the integers, and the displayed quotient denotes a rational number.",
+        "evidence": {
+          "audit_sha256": "b0dbb09e625665f91486ac0bff2df839513b02637867bfaca90738651ebb18d8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "da54a08281155e16befda84779c2f383ad9289d9b99ae298d6bf1eb514921883"
+        },
+        "nonvacuity": "The reciprocal is defined by its unit constant coefficient. Both the finite determinant and the run-count filter are defined at every natural index.",
+        "preparer": "site-publication-44dfa361849fee3e0340580c6786d111f76fbcf7",
+        "reviewer": "site-review-_YQGCyQmCvhL52i2ugcLUmovzUp4F6mEvUjLkwK7v4M",
+        "source_sha256": "4276f71787bb3a3ed68ff22a0a7446da1180c20563cf4e25c597abfb071da465",
+        "target_digest": "239a57dce3053c4178740782292cf52c5e57217e7911e7eee835b04807188728"
+      },
       "source": {
         "authors": [
           "Paul Barry"
@@ -34,7 +58,7 @@
         "revision": "44dfa361849fee3e0340580c6786d111f76fbcf7",
         "sha256": "4276f71787bb3a3ed68ff22a0a7446da1180c20563cf4e25c597abfb071da465"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "239a57dce3053c4178740782292cf52c5e57217e7911e7eee835b04807188728"
     }
   }
