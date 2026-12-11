@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r(x)=\\sum_{k\\ge 0}x^{2^k-1}$ be the Rueppel series and let $a_j=[x^j](1+xr(x))^{-1}$.",
+      "id": "rueppel-and-reciprocal",
+      "lean_fragment": "let rueppel : PowerSeries ℤ := by\n    classical\n    exact PowerSeries.mk fun k => if ∃ j : ℕ, k = 2 ^ j - 1 then 1 else 0\n  let series := PowerSeries.invOfUnit (1 + PowerSeries.X * rueppel) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 0$, set $h_n=\\det(a_{i+j})_{0\\le i,j\\le n}$.",
+      "id": "hankel-size-and-indexing",
+      "lean_fragment": "∀ n : ℕ,\n    let h := (Matrix.of (fun i j : Fin (n + 1) =>\n      PowerSeries.coeff (i.val + j.val) series)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $b(n)$ be the parity of the number of maximal runs of ones in the binary expansion of $n$, with $b(0)=0$.",
+      "id": "binary-run-parity",
+      "lean_fragment": "let runParity :=\n      ((Finset.range (n + 1)).filter\n        (fun i => n.testBit i = true ∧ n.testBit (i + 1) = false)).card % 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reciprocal is taken in $\\mathbb{Z}[[x]]$. The Hankel matrix has size $n+1$ and its determinant is taken over $\\mathbb{Z}$. The fraction is interpreted in $\\mathbb{Q}$. The sequence $b(n)$ is OEIS $\\mathrm{A268411}$, indexed from zero.",
+      "id": "coefficient-and-comparison-domains",
+      "lean_fragment": "let rueppel : PowerSeries ℤ := by\n    classical\n    exact PowerSeries.mk fun k => if ∃ j : ℕ, k = 2 ^ j - 1 then 1 else 0\n  let series := PowerSeries.invOfUnit (1 + PowerSeries.X * rueppel) 1\n  ∀ n : ℕ,\n    let h := (Matrix.of (fun i j : Fin (n + 1) =>\n      PowerSeries.coeff (i.val + j.val) series)).det\n    let runParity :=\n      ((Finset.range (n + 1)).filter\n        (fun i => n.testBit i = true ∧ n.testBit (i + 1) = false)).card % 2\n    abs ((-1 : ℤ) ^ Nat.choose n 2 - h) = 2 * Int.ofNat runParity",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Barry conjectures that for every $n\\ge 0$,\n$$\n\\left|\\frac{(-1)^{\\binom{n}{2}}-h_n}{2}\\right|=b(n).\n$$",
+      "id": "universal-absolute-value-identity",
+      "lean_fragment": "abs ((-1 : ℤ) ^ Nat.choose n 2 - h) = 2 * Int.ofNat runParity",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-44dfa361849fee3e0340580c6786d111f76fbcf7",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the zero-based index and the integer determinant. It counts each run at its highest one bit and clears the positive denominator in the absolute-value identity.",
+      "credit": "Paul Barry posed Conjecture Eight in section three of his 2021 paper on generalized Rueppel sequences. Conjecture Twenty-Three in the same paper gives an equivalent form using a product of Hankel determinants.",
+      "motivation": "The conjecture links a Hankel determinant sequence built from the reciprocal of one plus the indeterminate times the Rueppel series to the parity of the number of runs of ones in binary expansions.",
+      "statement": "Let $r(x)=\\sum_{k\\ge 0}x^{2^k-1}$ be the Rueppel series and let $a_j=[x^j](1+xr(x))^{-1}$. For every integer $n\\ge 0$, set $h_n=\\det(a_{i+j})_{0\\le i,j\\le n}$. Let $b(n)$ be the parity of the number of maximal runs of ones in the binary expansion of $n$, with $b(0)=0$. Barry conjectures that for every $n\\ge 0$,\n$$\n\\left|\\frac{(-1)^{\\binom{n}{2}}-h_n}{2}\\right|=b(n).\n$$",
+      "title": "Barry’s Conjecture Eight on Rueppel Hankel determinants and binary runs"
+    },
+    "zh": {
+      "contribution": "形式陈述明确了从零开始的指标与整数行列式，通过每个连续一的极大区段的最高位计数，并消去绝对值等式中的正分母。",
+      "credit": "Paul Barry 在二〇二一年的广义 Rueppel 数列论文第三节提出猜想八。同一论文第六节的猜想二十三用汉克尔行列式的乘积给出等价表述。",
+      "motivation": "这个猜想将汉克尔行列式与二进制展开中连续一的极大区段数的奇偶性联系起来。行列式取自一加上形式变量与 Rueppel 级数的乘积所得级数的倒数。",
+      "statement": "令 $r(x)=\\sum_{k\\ge 0}x^{2^k-1}$ 为 Rueppel 级数，并令 $a_j=[x^j](1+xr(x))^{-1}$。对每个整数 $n\\ge 0$，令 $h_n=\\det(a_{i+j})_{0\\le i,j\\le n}$。令 $b(n)$ 为 $n$ 的二进制展开中连续的一所形成的极大区段数的奇偶值，约定 $b(0)=0$。Barry 猜想，对所有 $n\\ge 0$，\n$$\n\\left|\\frac{(-1)^{\\binom{n}{2}}-h_n}{2}\\right|=b(n).\n$$",
+      "title": "Barry 关于 Rueppel 汉克尔行列式与二进制连续一的猜想八"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225018-CCD9-BarryConjectureEightRueppelHankelRunParity",
+  "review_scope": {
+    "boundary_cases": "At zero the matrix has size one, its determinant is one and the run count is zero. At index two the printed absolute value turns a signed value of minus one into one.",
+    "correspondence": {
+      "conclusion": "The absolute value of the difference between the stated sign and the Hankel determinant, divided by two, equals the parity of the number of binary runs of ones.",
+      "correspondence": "Lean computes the same determinant and run parity at the same index. Multiplication by the positive denominator turns the rational equation into the integer equation.",
+      "definitions": "Section One supplies the Rueppel series and zero-based Hankel convention. Example Seven supplies the reciprocal generating function. Conjecture Eight specifies the parity of maximal runs of ones.",
+      "hypotheses": "The sole varying parameter is a nonnegative integer. The series to be inverted has constant term one.",
+      "reviewer": "site-review-_YQGCyQmCvhL52i2ugcLUmovzUp4F6mEvUjLkwK7v4M",
+      "scope": "The target represents all indices of Barry's Conjecture Eight. The product expression in Conjecture Twenty-Three presents the same parity assertion in equivalent form.",
+      "source_statement": "Paul Barry states the absolute-value identity in Conjecture Eight, following Example Seven on page six of the second arXiv version of his 2021 paper."
+    },
+    "dependencies": "The target uses Mathlib formal power series, determinants, natural bit tests and integer arithmetic. Section One and Example Seven supply the mathematical definitions.",
+    "domains": "The indices are natural numbers, the coefficient and determinant ring is the integers, and the displayed quotient denotes a rational number.",
+    "nonvacuity": "The reciprocal is defined by its unit constant coefficient. Both the finite determinant and the run-count filter are defined at every natural index.",
+    "preparer": "site-publication-44dfa361849fee3e0340580c6786d111f76fbcf7",
+    "reviewer": "site-review-_YQGCyQmCvhL52i2ugcLUmovzUp4F6mEvUjLkwK7v4M",
+    "source_sha256": "4276f71787bb3a3ed68ff22a0a7446da1180c20563cf4e25c597abfb071da465",
+    "target_digest": "239a57dce3053c4178740782292cf52c5e57217e7911e7eee835b04807188728"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Barry"
+    ],
+    "locator": "Section Three, Conjecture Eight, page six. The Rueppel series and Hankel indexing are defined in Section One, page two.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry posed the conjecture in his paper on generalized Rueppel sequences. The same paper presents an equivalent product form in Conjecture Twenty-Three.",
+    "revision": "44dfa361849fee3e0340580c6786d111f76fbcf7",
+    "sha256": "4276f71787bb3a3ed68ff22a0a7446da1180c20563cf4e25c597abfb071da465"
+  },
+  "source_digest": "4276f71787bb3a3ed68ff22a0a7446da1180c20563cf4e25c597abfb071da465",
+  "sources": {
+    "README.md": {
+      "sha256": "4276f71787bb3a3ed68ff22a0a7446da1180c20563cf4e25c597abfb071da465"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let rueppel : PowerSeries ℤ := by\n    classical\n    exact PowerSeries.mk fun k => if ∃ j : ℕ, k = 2 ^ j - 1 then 1 else 0\n  let series := PowerSeries.invOfUnit (1 + PowerSeries.X * rueppel) 1\n  ∀ n : ℕ,\n    let h := (Matrix.of (fun i j : Fin (n + 1) =>\n      PowerSeries.coeff (i.val + j.val) series)).det\n    let runParity :=\n      ((Finset.range (n + 1)).filter\n        (fun i => n.testBit i = true ∧ n.testBit (i + 1) = false)).card % 2\n    abs ((-1 : ℤ) ^ Nat.choose n 2 - h) = 2 * Int.ofNat runParity\n",
+    "state": "preparing",
+    "target_digest": "239a57dce3053c4178740782292cf52c5e57217e7911e7eee835b04807188728"
+  },
+  "target_id": "proposition"
+}
